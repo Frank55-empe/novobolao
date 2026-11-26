@@ -547,8 +547,10 @@ async function carregarClassificacao() {
     }
 
     // Sorteios já realizados
+    const painelSorteios = criar("div", d.sorteioAtivado === false ? "oculto" : "");
+    painelSorteios.id = "painelSorteios";
     if (!d.sorteios.length) {
-      box.appendChild(criar("p", "aviso", "Aguardando o resultado do primeiro sorteio."));
+      painelSorteios.appendChild(criar("p", "aviso", "Aguardando o resultado do primeiro sorteio."));
     } else {
       const ul = criar("ul", "sorteios");
       d.sorteios.forEach((s) => {
@@ -556,8 +558,9 @@ async function carregarClassificacao() {
           "Sorteio " + s.numero + (s.concurso ? " · Concurso " + s.concurso : "") +
           (s.data ? " · " + s.data : "") + " — " + s.dezenas.map(pad).join(" ")));
       });
-      box.appendChild(ul);
+      painelSorteios.appendChild(ul);
     }
+    box.appendChild(painelSorteios);
 
     if (!d.lista.length) {
       box.appendChild(criar("p", "", "Nenhum participante com pagamento confirmado ainda."));
